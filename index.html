@@ -1,11 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mix n Feast</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#0f0f0f,#1a1a1a,#2b0000);
+    color:#f5f5f5;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    width:100%;
+    top:0;
+    padding:20px 80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(15px);
+    z-index:1000;
+    border-bottom:1px solid rgba(255,215,0,0.2);
+}
+
+.navbar h2{
+    color:#ffd700;
+    letter-spacing:2px;
+}
+
+.navbar a{
+    color:#f5f5f5;
+    text-decoration:none;
+    margin-left:30px;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    color:#ffd700;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 20px;
+    background:url('https://source.unsplash.com/1600x900/?fine-dining,restaurant') center/cover;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to bottom,rgba(0,0,0,0.85),rgba(40,0,0,0.9));
+}
+
+.hero-content{
+    position:relative;
+    max-width:850px;
+    animation:fadeUp 1.5s ease;
+}
+
+.hero-content h1{
+    font-size:65px;
+    color:#ffd700;
+    margin-bottom:20px;
+    text-shadow:0 5px 30px rgba(255,215,0,0.5);
+}
+
+.hero-content p{
+    font-size:22px;
+    margin-bottom:35px;
+    color:#ddd;
+}
+
+/* BUTTON */
+.btn{
+    padding:16px 40px;
+    border:none;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(to right,#b8860b,#ffd700);
+    color:#000;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 15px 40px rgba(255,215,0,0.6);
+}
+
+/* SECTION */
+.section{
+    padding:120px 80px;
+    text-align:center;
+}
+
+.section h2{
+    font-size:42px;
+    color:#ffd700;
+    margin-bottom:50px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:40px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.05);
+    border-radius:25px;
+    overflow:hidden;
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    border:1px solid rgba(255,215,0,0.2);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:25px;
+    font-size:20px;
+}
+
+.card:hover{
+    transform:translateY(-15px) scale(1.04);
+    box-shadow:0 25px 50px rgba(255,215,0,0.4);
+}
+
+/* PRICE SECTION */
+.price{
+    padding:100px 20px;
+    text-align:center;
+    background:linear-gradient(135deg,#000000,#3b0000);
+    color:#ffd700;
+}
+
+.price h2{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.price p{
+    font-size:18px;
+    color:#ddd;
+}
+
+/* FOOTER */
+.footer{
+    padding:40px;
+    text-align:center;
+    background:#000;
+    color:#888;
+    border-top:1px solid rgba(255,215,0,0.2);
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        padding:20px 30px;
+    }
+    .hero-content h1{
+        font-size:42px;
+    }
+    .section{
+        padding:80px 30px;
+    }
+}
+</style>
 </head>
+
 <body>
-    
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Mix n Feast</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#">Contact</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Luxury Combo Experience</h1>
+        <p>Choose 2 Main • 2 Sides • 2 Drinks — Perfectly Crafted For You</p>
+        <button class="btn">Order Now</button>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="section">
+    <h2>Popular Picks</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://source.unsplash.com/500x400/?gourmet-burger" alt="Premium Burger">
+            <h3>Premium Burger</h3>
+        </div>
+        <div class="card">
+            <img src="https://source.unsplash.com/500x400/?crispy-chicken" alt="Crispy Chicken">
+            <h3>Crispy Chicken</h3>
+        </div>
+        <div class="card">
+            <img src="https://source.unsplash.com/500x400/?loaded-fries" alt="Loaded Fries">
+            <h3>Loaded Fries</h3>
+        </div>
+        <div class="card">
+            <img src="https://source.unsplash.com/500x400/?cocktail-drink" alt="Signature Drinks">
+            <h3>Signature Drinks</h3>
+        </div>
+    </div>
+</section>
+
+<!-- PRICE -->
+<section class="price">
+    <h2>Only ₱298</h2>
+    <p>Available Daily • 9:00 AM - 9:00 PM</p>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 Mix n Feast Café | Premium Taste Experience
+</div>
+
 </body>
 </html>
